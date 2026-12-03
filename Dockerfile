@@ -1,4 +1,4 @@
-FROM hackinglab/alpine-base-hl:3.2
+FROM hackinglab/alpine-base-hl:latest@sha256:cb19da6ac69c4d43068cb11b1d33b2d0831cf2f1bb833faf44565f2db5cc5aef
 LABEL maintainer="Ivan Buetler <ivan.buetler@hacking-lab.com>"
 
 # Add the files
@@ -15,7 +15,7 @@ RUN adduser -D flask && \
     echo "**** create venv ****" && \
     python3 -m venv /opt/venv && \
     . /opt/venv/bin/activate && \
-    pip install --upgrade pip && \
+    pip install --upgrade pip==26.3 && \
     pip install -r /opt/app/requirements.txt -c /opt/app/constraints.txt
 
 ENV PATH="/opt/venv/bin:$PATH"
